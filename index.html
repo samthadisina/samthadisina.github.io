@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sameer Reddy Thadisina | Construction Engineering & Management</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #0d0f14; --bg2: #13161e; --card: #181c27; --border: #252a38;
+      --accent: #e8a830; --accent2: #4fc3a1; --text: #e8eaf0; --muted: #7a8099; --white: #ffffff;
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); font-family: 'DM Sans', sans-serif; font-weight: 300; line-height: 1.7; overflow-x: hidden; }
+    body::before {
+      content: ''; position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none; z-index: 1000; opacity: 0.4;
+    }
+
+    /* NAV */
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; padding: 20px 60px; background: rgba(13,15,20,0.85); backdrop-filter: blur(16px); border-bottom: 1px solid var(--border); }
+    .nav-logo { font-family: 'DM Mono', monospace; font-size: 13px; color: var(--accent); letter-spacing: 0.1em; }
+    .nav-links { display: flex; gap: 30px; list-style: none; }
+    .nav-links a { font-size: 13px; font-weight: 500; color: var(--muted); text-decoration: none; letter-spacing: 0.06em; text-transform: uppercase; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--accent); }
+
+    /* HERO */
+    #hero { min-height: 100vh; display: flex; align-items: center; padding: 120px 60px 80px; position: relative; overflow: hidden; }
+    #hero::before { content: ''; position: absolute; inset: 0; background-image: linear-gradient(rgba(78,120,228,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(78,120,228,0.04) 1px, transparent 1px); background-size: 40px 40px; }
+    #hero::after { content: ''; position: absolute; top: -200px; right: -100px; width: 700px; height: 700px; border-radius: 50%; background: radial-gradient(circle, rgba(232,168,48,0.08) 0%, transparent 70%); pointer-events: none; }
+    .hero-content { position: relative; z-index: 2; max-width: 700px; }
+    .hero-tag { display: inline-flex; align-items: center; gap: 8px; font-family: 'DM Mono', monospace; font-size: 12px; color: var(--accent2); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 28px; opacity: 0; animation: fadeUp 0.6s 0.2s forwards; }
+    .hero-tag::before { content: ''; display: block; width: 32px; height: 1px; background: var(--accent2); }
+    .hero-name { font-family: 'Bebas Neue', sans-serif; font-size: clamp(60px, 8vw, 110px); line-height: 0.95; letter-spacing: 0.02em; color: var(--white); opacity: 0; animation: fadeUp 0.7s 0.35s forwards; }
+    .hero-name span { color: var(--accent); }
+    .hero-subtitle { font-size: clamp(15px, 1.8vw, 18px); font-weight: 300; color: var(--muted); margin-top: 24px; max-width: 520px; opacity: 0; animation: fadeUp 0.7s 0.5s forwards; }
+    .hero-badges { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; opacity: 0; animation: fadeUp 0.7s 0.65s forwards; }
+    .badge { padding: 6px 14px; border-radius: 4px; font-size: 12px; font-weight: 500; letter-spacing: 0.06em; border: 1px solid var(--border); color: var(--muted); font-family: 'DM Mono', monospace; }
+    .badge.highlight { border-color: var(--accent); color: var(--accent); }
+    .hero-cta { display: flex; gap: 16px; margin-top: 40px; opacity: 0; animation: fadeUp 0.7s 0.8s forwards; }
+    .btn { padding: 14px 32px; font-size: 13px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; border-radius: 4px; transition: all 0.25s; cursor: pointer; border: none; font-family: 'DM Sans', sans-serif; }
+    .btn-primary { background: var(--accent); color: #0d0f14; }
+    .btn-primary:hover { background: #f0ba45; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(232,168,48,0.3); }
+    .btn-outline { background: transparent; color: var(--text); border: 1px solid var(--border); }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+    .hero-stats { display: flex; gap: 40px; margin-top: 60px; padding-top: 40px; border-top: 1px solid var(--border); opacity: 0; animation: fadeUp 0.7s 0.95s forwards; flex-wrap: wrap; }
+    .stat-num { font-family: 'Bebas Neue', sans-serif; font-size: 42px; color: var(--white); line-height: 1; }
+    .stat-num span { color: var(--accent); }
+    .stat-label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 4px; }
+
+    /* PHOTO */
+    .hero-photo-wrap { position: absolute; right: 80px; top: 50%; transform: translateY(-50%); z-index: 2; opacity: 0; animation: fadeUp 0.8s 1s forwards; }
+    .hero-photo { width: 240px; height: 240px; border-radius: 50%; object-fit: cover; border: 3px solid var(--accent); box-shadow: 0 0 0 8px rgba(232,168,48,0.08), 0 24px 60px rgba(0,0,0,0.5); display: block; }
+    .hero-photo-placeholder { width: 240px; height: 240px; border-radius: 50%; border: 2px dashed var(--accent); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; color: var(--muted); font-size: 12px; background: var(--card); box-shadow: 0 0 0 8px rgba(232,168,48,0.05); text-align: center; padding: 24px; line-height: 1.6; }
+
+    /* SECTIONS */
+    section { padding: 100px 60px; }
+    .section-label { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--accent2); letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 12px; }
+    .section-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(40px, 6vw, 64px); color: var(--white); line-height: 1; margin-bottom: 60px; }
+
+    /* ABOUT */
+    #about { background: var(--bg2); }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+    .about-text p { color: var(--muted); margin-bottom: 20px; font-size: 16px; }
+    .about-text p strong { color: var(--text); font-weight: 500; }
+    .skills-grid { display: flex; flex-direction: column; gap: 20px; }
+    .skill-row { display: flex; flex-direction: column; gap: 8px; }
+    .skill-info { display: flex; justify-content: space-between; font-size: 13px; }
+    .skill-name { color: var(--text); font-weight: 500; }
+    .skill-pct { color: var(--accent); font-family: 'DM Mono', monospace; }
+    .skill-bar { height: 3px; background: var(--border); border-radius: 2px; overflow: hidden; }
+    .skill-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent2)); border-radius: 2px; width: 0; transition: width 1.2s cubic-bezier(0.16,1,0.3,1); }
+
+    /* TOOL LOGOS */
+    .tool-logos-section { margin-top: 36px; }
+    .tool-logos-label { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--accent2); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 16px; }
+    .tool-logos { display: flex; flex-wrap: wrap; gap: 20px; align-items: center; }
+    .tool-logo { display: flex; flex-direction: column; align-items: center; gap: 6px; opacity: 0.6; transition: opacity 0.2s, transform 0.2s; }
+    .tool-logo:hover { opacity: 1; transform: translateY(-3px); }
+    .tool-logo img { width: 28px; height: 28px; object-fit: contain; filter: brightness(0) invert(0.65); transition: filter 0.2s; }
+    .tool-logo:hover img { filter: brightness(0) invert(1); }
+    .tool-logo span { font-size: 10px; color: var(--muted); font-family: 'DM Mono', monospace; }
+    .tool-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .skill-chip { font-size: 12px; padding: 5px 12px; border-radius: 4px; background: var(--bg2); border: 1px solid var(--border); color: var(--muted); }
+
+    /* EXPERIENCE */
+    #experience { background: var(--bg); }
+    .timeline { position: relative; padding-left: 32px; }
+    .timeline::before { content: ''; position: absolute; left: 0; top: 8px; bottom: 0; width: 1px; background: var(--border); }
+    .timeline-item { position: relative; margin-bottom: 52px; opacity: 0; transform: translateX(-20px); transition: all 0.6s cubic-bezier(0.16,1,0.3,1); }
+    .timeline-item.visible { opacity: 1; transform: translateX(0); }
+    .timeline-dot { position: absolute; left: -36px; top: 6px; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px var(--bg), 0 0 0 4px var(--accent); }
+    .timeline-date { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--accent2); letter-spacing: 0.1em; margin-bottom: 8px; }
+    .timeline-title { font-size: 18px; font-weight: 600; color: var(--white); margin-bottom: 4px; }
+    .timeline-company { font-size: 14px; color: var(--accent); margin-bottom: 16px; }
+    .timeline-bullets { list-style: none; }
+    .timeline-bullets li { font-size: 14px; color: var(--muted); padding: 4px 0 4px 16px; position: relative; }
+    .timeline-bullets li::before { content: '—'; position: absolute; left: 0; color: var(--accent2); font-size: 12px; }
+
+    /* PROJECTS */
+    #projects { background: var(--bg2); }
+    .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 24px; }
+    .project-card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 36px; position: relative; overflow: hidden; opacity: 0; transform: translateY(20px); transition: opacity 0.6s, transform 0.6s, border-color 0.3s, box-shadow 0.3s; }
+    .project-card.visible { opacity: 1; transform: translateY(0); }
+    .project-card:hover { border-color: var(--accent); box-shadow: 0 0 40px rgba(232,168,48,0.08); }
+    .project-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--accent), var(--accent2)); opacity: 0; transition: opacity 0.3s; }
+    .project-card:hover::before { opacity: 1; }
+    .project-num { font-family: 'Bebas Neue', sans-serif; font-size: 56px; color: var(--border); line-height: 1; margin-bottom: 16px; }
+    .project-title { font-size: 17px; font-weight: 600; color: var(--white); margin-bottom: 8px; }
+    .project-org { font-size: 12px; color: var(--accent2); font-family: 'DM Mono', monospace; margin-bottom: 16px; }
+    .project-desc { font-size: 14px; color: var(--muted); line-height: 1.7; }
+    .project-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+    .project-tag { font-size: 11px; padding: 3px 10px; border-radius: 3px; background: var(--bg); border: 1px solid var(--border); color: var(--muted); font-family: 'DM Mono', monospace; }
+
+    /* SKILLS */
+    #skills { background: var(--bg); }
+    .skills-categories { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
+    .skill-category { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 28px; opacity: 0; transform: translateY(16px); transition: opacity 0.5s, transform 0.5s; }
+    .skill-category.visible { opacity: 1; transform: translateY(0); }
+    .skill-category-title { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--accent); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+    .skill-list { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    /* UPDATES FEED */
+    #updates { background: var(--bg2); }
+    .updates-intro { color: var(--muted); font-size: 15px; max-width: 640px; margin-top: -36px; margin-bottom: 48px; line-height: 1.7; }
+    .updates-feed { display: flex; flex-direction: column; max-width: 820px; }
+    .update-item { display: grid; grid-template-columns: 150px 1fr; gap: 32px; padding: 28px 0; border-bottom: 1px solid var(--border); opacity: 0; transform: translateY(16px); transition: opacity 0.5s, transform 0.5s; }
+    .update-item.visible { opacity: 1; transform: translateY(0); }
+    .update-item:first-child { border-top: 1px solid var(--border); }
+    .update-date { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--accent2); letter-spacing: 0.08em; padding-top: 4px; line-height: 1.8; }
+    .update-tag { display: inline-block; font-size: 10px; padding: 2px 9px; border-radius: 3px; margin-bottom: 7px; font-family: 'DM Mono', monospace; letter-spacing: 0.06em; text-transform: uppercase; }
+    .update-tag.job  { background: rgba(232,168,48,0.1);  border: 1px solid rgba(232,168,48,0.25);  color: var(--accent); }
+    .update-tag.cert { background: rgba(120,100,220,0.1); border: 1px solid rgba(120,100,220,0.25); color: #a89be8; }
+    .update-tag.edu  { background: rgba(79,195,161,0.1);  border: 1px solid rgba(79,195,161,0.25);  color: var(--accent2); }
+    .update-tag.site { background: rgba(200,80,80,0.1);   border: 1px solid rgba(200,80,80,0.25);   color: #e88a8a; }
+    .update-tag.win  { background: rgba(80,180,80,0.1);   border: 1px solid rgba(80,180,80,0.25);   color: #7dd87d; }
+    .update-title { font-size: 15px; font-weight: 500; color: var(--text); margin-bottom: 6px; }
+    .update-body  { font-size: 14px; color: var(--muted); line-height: 1.65; }
+
+    /* CONTACT */
+    #contact { background: var(--bg); text-align: center; }
+    #contact .section-title { margin-bottom: 16px; }
+    .contact-sub { color: var(--muted); font-size: 16px; max-width: 480px; margin: 0 auto 48px; }
+    .contact-links { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; }
+    .contact-link { display: flex; align-items: center; gap: 10px; padding: 14px 28px; border-radius: 6px; border: 1px solid var(--border); color: var(--text); text-decoration: none; font-size: 14px; font-weight: 500; transition: all 0.25s; }
+    .contact-link:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(232,168,48,0.12); }
+
+    /* FOOTER */
+    footer { padding: 32px 60px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--muted); font-family: 'DM Mono', monospace; }
+
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+
+    @media (max-width: 900px) {
+      nav { padding: 16px 24px; }
+      .nav-links { display: none; }
+      #hero, section { padding-left: 24px; padding-right: 24px; }
+      .hero-photo-wrap { display: none; }
+      .hero-content { max-width: 100%; }
+      .about-grid { grid-template-columns: 1fr; gap: 48px; }
+      .update-item { grid-template-columns: 1fr; gap: 8px; }
+      footer { flex-direction: column; gap: 12px; text-align: center; }
+    }
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">SRT // Portfolio</div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#updates">Updates</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-content">
+      <div class="hero-tag">Construction Engineering & Management</div>
+      <h1 class="hero-name">SAMEER<br/><span>REDDY</span><br/>THADISINA</h1>
+      <p class="hero-subtitle">Graduate student at Stevens Institute of Technology, turning complex infrastructure challenges into structured, deliverable solutions.</p>
+      <div class="hero-badges">
+        <span class="badge highlight">M.Eng. – Stevens Institute</span>
+        <span class="badge">Primavera P6</span>
+        <span class="badge">Procore</span>
+        <span class="badge">AutoCAD</span>
+        <span class="badge">BIM 360</span>
+        <span class="badge">Revit</span>
+      </div>
+      <div class="hero-cta">
+        <a href="#contact" class="btn btn-primary">Get In Touch</a>
+        <a href="#experience" class="btn btn-outline">View Experience</a>
+      </div>
+      <div class="hero-stats">
+        <div><div class="stat-num">3<span>+</span></div><div class="stat-label">Years Experience</div></div>
+        <div><div class="stat-num">5<span>+</span></div><div class="stat-label">Projects Delivered</div></div>
+        <div><div class="stat-num">10<span>+</span></div><div class="stat-label">Tools & Software</div></div>
+        <div><div class="stat-num">4<span>+</span></div><div class="stat-label">Languages</div></div>
+      </div>
+    </div>
+
+    <!--
+    ╔══════════════════════════════════════════════════════╗
+    ║  HOW TO ADD YOUR PHOTO:                              ║
+    ║  1. Go to imgur.com → upload your photo              ║
+    ║  2. Right-click the image → "Copy image address"     ║
+    ║  3. Replace the <div class="hero-photo-placeholder"> ║
+    ║     block below with this (paste your URL):          ║
+    ║                                                      ║
+    ║  <img class="hero-photo" src="YOUR_URL_HERE"         ║
+    ║       alt="Sameer Reddy Thadisina"/>                 ║
+    ╚══════════════════════════════════════════════════════╝
+    -->
+    <div class="hero-photo-wrap">
+      <div class="hero-photo-placeholder">
+        <svg width="44" height="44" fill="none" stroke="#e8a830" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+        <span>Add your photo<br/>via imgur.com<br/><span style="color:#e8a830;font-size:10px;">See comment above</span></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="section-label">// 01 — About</div>
+    <div class="section-title">The Person<br/>Behind the Plans</div>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>I'm a <strong>Construction Engineering and Management</strong> graduate student at Stevens Institute of Technology (Class of May 2026), with a B.Eng. in Civil Engineering from Geetanjali College of Engineering & Technology, India.</p>
+        <p>My work spans <strong>pedestrian bridge renovation</strong> in New York City, real estate project coordination in Hyderabad, and quality control in structural construction — giving me a global perspective on the built environment.</p>
+        <p>I thrive at the intersection of <strong>field execution and project planning</strong> — managing RFIs, coordinating with structural teams, tracking quantities, and ensuring every build meets specifications, on time and on budget.</p>
+        <p>Outside of work, I'm building proficiency in <strong>Spanish</strong> alongside my native English, Hindi, and Telugu.</p>
+
+        <!-- TOOL LOGOS — icons from simpleicons.org (free CDN) -->
+        <div class="tool-logos-section">
+          <div class="tool-logos-label">Software I Work With</div>
+          <div class="tool-logos">
+            <!--
+              To add more tool icons:
+              1. Visit https://simpleicons.org and search your tool
+              2. Copy the slug (e.g. "autodesk", "microsoftexcel")
+              3. Add a new block:
+                 <div class="tool-logo">
+                   <img src="https://cdn.simpleicons.org/SLUG/e8a830" alt="TOOLNAME"/>
+                   <span>TOOLNAME</span>
+                 </div>
+            -->
+            <div class="tool-logo">
+              <img src="https://cdn.simpleicons.org/autodesk/e8a830" alt="Autodesk"/>
+              <span>AutoCAD</span>
+            </div>
+            <div class="tool-logo">
+              <img src="https://cdn.simpleicons.org/microsoftexcel/e8a830" alt="Excel"/>
+              <span>MS Excel</span>
+            </div>
+            <div class="tool-logo">
+              <img src="https://cdn.simpleicons.org/microsoftoffice/e8a830" alt="MS Office"/>
+              <span>MS Office</span>
+            </div>
+            <div class="tool-logo">
+              <img src="https://cdn.simpleicons.org/microsoftteams/e8a830" alt="Teams"/>
+              <span>MS Teams</span>
+            </div>
+            <div class="tool-logo">
+              <img src="https://cdn.simpleicons.org/googledrive/e8a830" alt="Google Drive"/>
+              <span>Google WS</span>
+            </div>
+            <div class="tool-logo">
+              <img src="https://cdn.simpleicons.org/microsoftsharepoint/e8a830" alt="SharePoint"/>
+              <span>SharePoint</span>
+            </div>
+          </div>
+          <!-- Tools without Simple Icons get text chips -->
+          <div class="tool-chips">
+            <span class="skill-chip" style="font-size:11px;">Procore</span>
+            <span class="skill-chip" style="font-size:11px;">Primavera P6</span>
+            <span class="skill-chip" style="font-size:11px;">Bluebeam</span>
+            <span class="skill-chip" style="font-size:11px;">BIM 360</span>
+            <span class="skill-chip" style="font-size:11px;">MS Project</span>
+            <span class="skill-chip" style="font-size:11px;">Revit</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="skills-grid">
+        <div class="skill-row">
+          <div class="skill-info"><span class="skill-name">Project Scheduling (P6 / MS Project)</span><span class="skill-pct">90%</span></div>
+          <div class="skill-bar"><div class="skill-fill" data-w="90"></div></div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-info"><span class="skill-name">AutoCAD & Revit</span><span class="skill-pct">85%</span></div>
+          <div class="skill-bar"><div class="skill-fill" data-w="85"></div></div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-info"><span class="skill-name">Procore & BIM 360</span><span class="skill-pct">85%</span></div>
+          <div class="skill-bar"><div class="skill-fill" data-w="85"></div></div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-info"><span class="skill-name">Cost Estimation & EVM</span><span class="skill-pct">80%</span></div>
+          <div class="skill-bar"><div class="skill-fill" data-w="80"></div></div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-info"><span class="skill-name">RFI & Submittal Management</span><span class="skill-pct">90%</span></div>
+          <div class="skill-bar"><div class="skill-fill" data-w="90"></div></div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-info"><span class="skill-name">QA / QC & Site Inspection</span><span class="skill-pct">88%</span></div>
+          <div class="skill-bar"><div class="skill-fill" data-w="88"></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="section-label">// 02 — Experience</div>
+    <div class="section-title">Where I've<br/>Built Things</div>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">DEC 2025 — PRESENT</div>
+        <div class="timeline-title">Assistant Project Manager</div>
+        <div class="timeline-company">United Standard Construction · New York City, NY</div>
+        <ul class="timeline-bullets">
+          <li>Supported full project lifecycle from preconstruction through execution for pedestrian bridge renovation, including work sequencing, constructability review, and logistics planning.</li>
+          <li>Coordinated vendors and subcontractors; prepared, submitted, and tracked RFIs and submittals ensuring alignment with architectural and structural drawings.</li>
+          <li>Assisted in condition assessments identifying corrosion, spalled and cracked concrete; coordinated repairs per contract documents.</li>
+          <li>Maintained daily reports, as-built records, quantity tracking, and safety compliance documentation.</li>
+        </ul>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">FEB 2024 — NOV 2024</div>
+        <div class="timeline-title">Project Coordinator</div>
+        <div class="timeline-company">Sri Aadhya Real Estates · Hyderabad, India</div>
+        <ul class="timeline-bullets">
+          <li>Assisted project managers with day-to-day administration and tracked project milestones across active real estate developments.</li>
+          <li>Coordinated subcontractors and vendors to monitor deliverables and resolve field issues, keeping projects on schedule.</li>
+        </ul>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">JUL 2022 — AUG 2022</div>
+        <div class="timeline-title">Quality Control Officer</div>
+        <div class="timeline-company">Shradha Saboori · Hyderabad, India</div>
+        <ul class="timeline-bullets">
+          <li>Oversaw material quality through on-site testing and inspection of shuttering and steel reinforcement designs.</li>
+          <li>Ensured all construction work met specified standards as part of a formal QC process.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="section-label">// 03 — Projects</div>
+    <div class="section-title">Work That<br/>Stands Up</div>
+    <div class="projects-grid">
+      <div class="project-card">
+        <div class="project-num">01</div>
+        <div class="project-title">NYC Pedestrian Bridge Renovation</div>
+        <div class="project-org">United Standard Construction</div>
+        <div class="project-desc">Full lifecycle project support for an existing bridge renovation in New York City. Responsibilities included constructability reviews, RFI management, subcontractor coordination, condition assessments, and QC compliance.</div>
+        <div class="project-tags"><span class="project-tag">Bridge Renovation</span><span class="project-tag">RFI Management</span><span class="project-tag">QC</span><span class="project-tag">Structural</span></div>
+      </div>
+      <div class="project-card">
+        <div class="project-num">02</div>
+        <div class="project-title">Mercedes-Benz Stadium Analysis</div>
+        <div class="project-org">Stevens Institute of Technology</div>
+        <div class="project-desc">Analyzed workability, constructability, and project delivery methods for one of the most complex stadium builds in the US. Assessed scheduling, cost estimation, risk factors, and structural planning methodologies.</div>
+        <div class="project-tags"><span class="project-tag">Infrastructure</span><span class="project-tag">Cost Estimation</span><span class="project-tag">Risk Analysis</span><span class="project-tag">Scheduling</span></div>
+      </div>
+      <div class="project-card">
+        <div class="project-num">03</div>
+        <div class="project-title">Tappan Zee Bridge Study</div>
+        <div class="project-org">Stevens Institute of Technology</div>
+        <div class="project-desc">Developed project models and simulations to evaluate logistics, sequencing, and safety considerations for one of the largest bridge replacement projects in US history. Presented findings to faculty.</div>
+        <div class="project-tags"><span class="project-tag">Bridge Engineering</span><span class="project-tag">Simulation</span><span class="project-tag">Logistics</span><span class="project-tag">Safety</span></div>
+      </div>
+      <div class="project-card">
+        <div class="project-num">04</div>
+        <div class="project-title">Residential → Commercial Retrofit</div>
+        <div class="project-org">Geetanjali College of Engineering</div>
+        <div class="project-desc">Designed and analyzed the structural retrofit of an existing residential building for commercial occupancy. Applied column and beam jacketing, slab strengthening, and footing retrofits to handle increased load demands.</div>
+        <div class="project-tags"><span class="project-tag">Structural Retrofit</span><span class="project-tag">Load Analysis</span><span class="project-tag">Jacketing</span><span class="project-tag">Foundations</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="section-label">// 04 — Skills</div>
+    <div class="section-title">Tools of<br/>The Trade</div>
+    <div class="skills-categories">
+      <div class="skill-category">
+        <div class="skill-category-title">Software & Technology</div>
+        <div class="skill-list">
+          <span class="skill-chip">AutoCAD</span><span class="skill-chip">Revit</span><span class="skill-chip">Primavera P6</span><span class="skill-chip">Procore</span><span class="skill-chip">Bluebeam</span><span class="skill-chip">BIM 360</span><span class="skill-chip">MS Project</span><span class="skill-chip">MS Office Suite</span><span class="skill-chip">Google Workspace</span>
+        </div>
+      </div>
+      <div class="skill-category">
+        <div class="skill-category-title">Project Management</div>
+        <div class="skill-list">
+          <span class="skill-chip">RFI Management</span><span class="skill-chip">Submittal Tracking</span><span class="skill-chip">CPM Scheduling</span><span class="skill-chip">Gantt Charts</span><span class="skill-chip">EVM</span><span class="skill-chip">BOQ Preparation</span><span class="skill-chip">Change Orders</span><span class="skill-chip">Risk Analysis</span><span class="skill-chip">Lean Construction</span>
+        </div>
+      </div>
+      <div class="skill-category">
+        <div class="skill-category-title">Construction & Field</div>
+        <div class="skill-list">
+          <span class="skill-chip">QA / QC</span><span class="skill-chip">Site Inspections</span><span class="skill-chip">Safety Audits</span><span class="skill-chip">Compliance Monitoring</span><span class="skill-chip">Design Review</span><span class="skill-chip">Condition Assessment</span><span class="skill-chip">Resource Management</span>
+        </div>
+      </div>
+      <div class="skill-category">
+        <div class="skill-category-title">Soft Skills & Languages</div>
+        <div class="skill-list">
+          <span class="skill-chip">Stakeholder Management</span><span class="skill-chip">Negotiation</span><span class="skill-chip">Public Speaking</span><span class="skill-chip">Multitasking</span><span class="skill-chip">English ✓</span><span class="skill-chip">Hindi ✓</span><span class="skill-chip">Telugu ✓</span><span class="skill-chip">Spanish (learning)</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!--
+  ╔═════════════════════════════════════════════════════════════════╗
+  ║  UPDATES FEED — HOW TO POST A DAILY/WEEKLY UPDATE:             ║
+  ║                                                                 ║
+  ║  1. Go to github.com → your repo → click index.html → ✏️ Edit  ║
+  ║  2. Find the section that says "ADD NEW UPDATES AT THE TOP"     ║
+  ║  3. Copy one of the <div class="update-item"> blocks below      ║
+  ║  4. Paste it right after the "ADD NEW UPDATES" comment          ║
+  ║  5. Fill in: date, tag type, title, body text                   ║
+  ║  6. Click "Commit changes" — live in ~30 seconds!               ║
+  ║                                                                 ║
+  ║  TAG TYPES (change the class):                                  ║
+  ║    job   = new role / promotion                                 ║
+  ║    edu   = coursework / school update                           ║
+  ║    cert  = certification earned                                 ║
+  ║    site  = field / site update                                  ║
+  ║    win   = achievement / milestone                              ║
+  ╚═════════════════════════════════════════════════════════════════╝
+  -->
+  <section id="updates">
+    <div class="section-label">// 05 — Updates</div>
+    <div class="section-title">What I'm<br/>Up To</div>
+    <p class="updates-intro">A running log of milestones, coursework, site progress, and wins. Updated regularly — bookmark this page to follow along.</p>
+
+    <div class="updates-feed">
+
+      <!-- ▼▼▼ ADD NEW UPDATES AT THE TOP HERE ▼▼▼ -->
+
+      <div class="update-item">
+        <div class="update-date">FEB 2026</div>
+        <div>
+          <span class="update-tag job">Job</span>
+          <div class="update-title">Started as Assistant Project Manager at United Standard Construction</div>
+          <div class="update-body">Joined the team managing a pedestrian bridge renovation project in NYC. Currently handling RFIs, subcontractor coordination, and daily site documentation.</div>
+        </div>
+      </div>
+
+      <div class="update-item">
+        <div class="update-date">JAN 2026</div>
+        <div>
+          <span class="update-tag edu">Education</span>
+          <div class="update-title">Spring Semester Started — Stevens Institute of Technology</div>
+          <div class="update-body">Second semester of M.Eng. in Construction Engineering and Management underway. Courses include Infrastructure Finance, Advanced Project Controls, and Construction Law.</div>
+        </div>
+      </div>
+
+      <div class="update-item">
+        <div class="update-date">DEC 2025</div>
+        <div>
+          <span class="update-tag win">Win</span>
+          <div class="update-title">Completed Infrastructure Project Analysis — Tappan Zee Bridge & Mercedes-Benz Stadium</div>
+          <div class="update-body">Presented final project analysis covering scheduling, cost estimation, logistics, and risk. Received strong feedback from faculty on constructability insights.</div>
+        </div>
+      </div>
+
+      <div class="update-item">
+        <div class="update-date">JAN 2025</div>
+        <div>
+          <span class="update-tag edu">Education</span>
+          <div class="update-title">Enrolled at Stevens Institute of Technology</div>
+          <div class="update-body">Began M.Eng. in Construction Engineering and Management in Hoboken, NJ. Excited to bridge academic theory with real-world construction practice in the New York metro area.</div>
+        </div>
+      </div>
+
+      <div class="update-item">
+        <div class="update-date">AUG 2024</div>
+        <div>
+          <span class="update-tag win">Win</span>
+          <div class="update-title">Graduated with B.Eng. in Civil Engineering</div>
+          <div class="update-body">Completed Bachelor of Engineering in Civil Engineering from Geetanjali College of Engineering & Technology, Hyderabad, India.</div>
+        </div>
+      </div>
+
+      <!-- ▲▲▲ OLDER UPDATES ABOVE — ADD NEW ONES AT THE TOP ▲▲▲ -->
+
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="section-label">// 06 — Contact</div>
+    <div class="section-title">Let's Build<br/>Something Together</div>
+    <p class="contact-sub">Open to full-time roles, internships, and project collaborations in construction engineering and management.</p>
+    <div class="contact-links">
+      <a href="mailto:sameer.kes116@gmail.com" class="contact-link">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 7L2 7"/></svg>
+        sameer.kes116@gmail.com
+      </a>
+      <a href="https://www.linkedin.com/in/sameer-reddy-thadisina-" target="_blank" class="contact-link">
+        <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+        LinkedIn Profile
+      </a>
+      <a href="tel:2014923913" class="contact-link">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.15 12 19.79 19.79 0 0 1 1.08 3.38 2 2 0 0 1 3.05 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.09 8.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        (201) 492-3913
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    <span>© 2026 Sameer Reddy Thadisina</span>
+    <span>Jersey City, NJ</span>
+  </footer>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        if (el.classList.contains('skill-fill')) {
+          el.style.width = el.dataset.w + '%';
+        } else {
+          el.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.skill-fill').forEach(el => observer.observe(el));
+    document.querySelectorAll('.timeline-item').forEach((el, i) => { el.style.transitionDelay = (i * 0.1) + 's'; observer.observe(el); });
+    document.querySelectorAll('.project-card').forEach((el, i) => { el.style.transitionDelay = (i * 0.1) + 's'; observer.observe(el); });
+    document.querySelectorAll('.skill-category').forEach((el, i) => { el.style.transitionDelay = (i * 0.08) + 's'; observer.observe(el); });
+    document.querySelectorAll('.update-item').forEach((el, i) => { el.style.transitionDelay = (i * 0.08) + 's'; observer.observe(el); });
+  </script>
+</body>
+</html>
